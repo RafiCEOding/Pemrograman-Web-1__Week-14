@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#f5ebe0"/>
+  <path d="M116 40 h30 v116 h-34 v-68 l-16 14 l-16 -22 z" fill="#8a4b16"/>
+  <path d="M204 40 h-30 v116 h34 v-68 l16 14 l16 -22 z" fill="#8a4b16"/>
+  <rect x="146" y="40" width="28" height="116" fill="#fdf9f3"/>
+  <circle cx="126" cy="96" r="9" fill="none" stroke="#f2a541" stroke-width="3"/>
+  <circle cx="194" cy="96" r="9" fill="none" stroke="#f2a541" stroke-width="3"/>
+  <text x="160" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#6b380f">Outerwear &amp; Kardigan</text>
+</svg>

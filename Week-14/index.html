@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batik-Ku - Integrasi Bootstrap 5 (Minggu 14)</title>
+  <link rel="icon" href="data:,">
+  <!-- Aset vendor lokal: aplikasi tetap berjalan offline. -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <!-- CSS identitas dimuat SETELAH Bootstrap agar tidak ditimpa. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden-focusable" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header sticky-top shadow-sm">
+    <div class="container py-2">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <p class="brand mb-0">Batik-Ku</p>
+          <span class="badge text-bg-warning d-none d-sm-inline">Minggu 14</span>
+        </div>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-list mb-0">
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="#buletin">Buletin</a></li>
+            <li><a href="#perbandingan">Perbandingan</a></li>
+            <li><a href="jquery-legacy.html">jQuery Legacy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container py-4">
+
+    <!-- ================= HERO / PROFIL ================= -->
+    <section id="profil" class="hero-panel rounded-4 overflow-hidden mb-4" aria-labelledby="judul-profil">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-lg-6 hero-body p-4 p-lg-5">
+          <span class="badge text-bg-warning mb-3">Integrasi Komponen &middot; Bootstrap 5</span>
+          <h1 id="judul-profil" class="display-5 fw-bold mb-3">
+            Dari modul ES6 menuju halaman Bootstrap yang utuh.
+          </h1>
+          <p class="lead mb-4">
+            Batik-Ku adalah UMKM batik Kota Pekalongan sejak 2001. Halaman ini menyatukan
+            modul minggu 13 ke satu antarmuka Bootstrap 5 yang siap audit: tanpa konflik,
+            tetap terbaca tanpa JavaScript, dan punya padanan jQuery legacy.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="#galeri" class="btn btn-light btn-lg">Jelajahi Galeri</a>
+            <a href="jquery-legacy.html" class="btn btn-outline-light btn-lg">Demo jQuery Legacy</a>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge text-bg-dark">Bootstrap 5.3.3</span>
+            <span class="badge text-bg-dark">ES Modules</span>
+            <span class="badge text-bg-dark">Fetch API</span>
+            <span class="badge text-bg-dark">jQuery 3.7.1 legacy</span>
+          </div>
+        </div>
+        <div class="col-lg-6 hero-media">
+          <img src="img/banner_batik.jpg"
+               alt="Banner produk dan kain batik Batik-Ku Kota Pekalongan"
+               class="hero-banner">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATISTIK DINAMIS ================= -->
+    <section class="row g-3 mb-4" aria-label="Statistik produk Batik-Ku">
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card h-100">
+          <div class="card-body">
+            <p class="stat-label mb-1">Total Produk</p>
+            <p class="stat-value mb-0" id="stat-total">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card h-100">
+          <div class="card-body">
+            <p class="stat-label mb-1">Kategori</p>
+            <p class="stat-value mb-0" id="stat-kategori">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card h-100">
+          <div class="card-body">
+            <p class="stat-label mb-1">Rata-rata Harga</p>
+            <p class="stat-value mb-0" id="stat-rata">Rp0</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card stat-card h-100">
+          <div class="card-body">
+            <p class="stat-label mb-1">Produk Termahal</p>
+            <p class="stat-value stat-value--sm text-truncate mb-0" id="stat-termahal">-</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG & TAHAPAN ================= -->
+    <section class="panel mb-4" aria-labelledby="judul-tentang">
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-7">
+          <h2 id="judul-tentang" class="h5">Tentang Batik-Ku</h2>
+          <p class="mb-2">
+            Kami membuat pakaian dan aksesoris batik dengan desain serta kualitas terbaik,
+            dikerjakan langsung oleh seniman Kota Pekalongan. Seluruh katalog dimuat dari
+            <code>data/produk.json</code> memakai Fetch API.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <details class="tahapan">
+            <summary>Tahapan Produksi Batik-Ku (7 Langkah)</summary>
+            <ol class="mb-1">
+              <li>Persiapan kain</li>
+              <li>Pencarian ide dan pembuatan desain produk</li>
+              <li>Pemberian malam</li>
+              <li>Proses pewarnaan</li>
+              <li>Pelunturan malam</li>
+              <li>Pencucian akhir</li>
+              <li>Pengemasan dan pengiriman</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERI ================= -->
+    <section id="galeri" class="panel mb-4" aria-labelledby="judul-galeri">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-1">
+        <div>
+          <h2 id="judul-galeri" class="h4 mb-1">Galeri Produk Unggulan</h2>
+          <p class="hint mb-0">
+            Cari, urutkan, dan filter produk. Buka DevTools &rarr; Console untuk jejak eksekusi.
+          </p>
+        </div>
+        <span class="badge text-bg-primary align-self-start">DOM modern</span>
+      </div>
+
+      <!-- Toolbar: utilitas Bootstrap d-flex, flex-wrap, gap-2, my-3 -->
+      <div class="d-flex flex-wrap gap-2 my-3" role="group" aria-label="Aksi galeri">
+        <button type="button" id="btn-muat" class="btn btn-primary">Muat ulang</button>
+        <button type="button" id="btn-kosong" class="btn btn-outline-secondary">Uji data kosong</button>
+        <button type="button" id="btn-error" class="btn btn-outline-danger">Uji error 404</button>
+        <button type="button" class="btn btn-outline-dark ms-auto"
+                data-bs-toggle="collapse" data-bs-target="#petunjuk-integrasi"
+                aria-expanded="false" aria-controls="petunjuk-integrasi">
+          Petunjuk integrasi
+        </button>
+      </div>
+
+      <!-- Komponen collapse (butuh bootstrap.bundle.min.js) -->
+      <div class="collapse mb-3" id="petunjuk-integrasi">
+        <div class="alert alert-light border mb-0">
+          Tombol memasang listener sekali di <code>app.js</code>; <code>galeri.js</code> hanya
+          mengganti isi grid. Pencarian dan pengurutan memakai pipeline yang sama, sedangkan
+          detail produk tampil di <strong>offcanvas</strong> Bootstrap.
+        </div>
+      </div>
+
+      <!-- Pencarian + pengurutan -->
+      <div class="row g-2 align-items-end mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="cari-produk">Cari produk</label>
+          <input class="form-control" type="search" id="cari-produk"
+                 placeholder="Nama atau kategori, misal: batik" autocomplete="off">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="urutkan-produk">Urutkan</label>
+          <select class="form-select" id="urutkan-produk">
+            <option value="default">Sesuai data</option>
+            <option value="termurah">Harga termurah</option>
+            <option value="termahal">Harga termahal</option>
+            <option value="nama">Nama A-Z</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <p class="small text-secondary mb-2">
+            Sumber: <code>data/produk.json</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter kategori -->
+      <div class="filter-bar d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter kategori produk">
+        <button type="button" class="btn btn-sm filter-btn" data-kategori="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="btn btn-sm filter-btn" data-kategori="Fashion &amp; Pakaian" aria-pressed="false">Fashion &amp; Pakaian</button>
+        <button type="button" class="btn btn-sm filter-btn" data-kategori="Aksesoris &amp; Pelengkap Gaya" aria-pressed="false">Aksesoris &amp; Pelengkap Gaya</button>
+      </div>
+
+      <!-- Empat state: role=status + aria-live + data-state -->
+      <p id="status-galeri" class="status alert alert-info" role="status" aria-live="polite"
+         aria-busy="false" data-state="loading">Menunggu data...</p>
+
+      <p id="nama-terpilih" class="text-secondary mb-3">
+        Klik <strong>Lihat detail</strong> untuk membuka panel produk.
+      </p>
+
+      <!-- Konten dasar: tetap terbaca saat JavaScript dimatikan -->
+      <div id="daftar-statik" class="daftar-statik">
+        <p class="small text-secondary mb-2">Daftar statik produk (tetap terbaca tanpa JavaScript):</p>
+        <ul class="list-group list-group-flush mb-0">
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Kemeja &amp; Blus Modern <span class="badge text-bg-secondary">Fashion &amp; Pakaian</span></span>
+            <strong class="text-nowrap">Rp185.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Outerwear &amp; Kardigan Batik <span class="badge text-bg-secondary">Fashion &amp; Pakaian</span></span>
+            <strong class="text-nowrap">Rp225.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Set Vest &amp; Rok <span class="badge text-bg-secondary">Fashion &amp; Pakaian</span></span>
+            <strong class="text-nowrap">Rp265.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Tas Batik <span class="badge text-bg-secondary">Aksesoris &amp; Pelengkap Gaya</span></span>
+            <strong class="text-nowrap">Rp145.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Pouch &amp; Dompet <span class="badge text-bg-secondary">Aksesoris &amp; Pelengkap Gaya</span></span>
+            <strong class="text-nowrap">Rp65.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Selendang &amp; Pashmina Batik <span class="badge text-bg-secondary">Aksesoris &amp; Pelengkap Gaya</span></span>
+            <strong class="text-nowrap">Rp110.000</strong>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Grid dinamis: row + col dari Bootstrap -->
+      <div id="grid-produk" class="row g-3 mt-1"></div>
+    </section>
+
+    <!-- Template kartu: kerangka diisi oleh js/ui.js dengan textContent -->
+    <template id="template-produk">
+      <div class="col">
+        <article class="card h-100 kartu">
+          <img class="card-img-top kartu__gambar" alt="" width="320" height="200" loading="lazy">
+          <div class="card-body d-flex flex-column">
+            <h3 class="h6 card-title kartu__judul"></h3>
+            <p class="mb-1"><span class="badge text-bg-secondary kartu__kategori"></span></p>
+            <p class="fw-bold kartu__harga mt-auto mb-2"></p>
+            <button type="button" class="btn btn-sm btn-outline-primary kartu__detail">Lihat detail</button>
+          </div>
+        </article>
+      </div>
+    </template>
+
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak" class="panel mb-4" aria-labelledby="judul-kontak">
+      <h2 id="judul-kontak" class="h4">Form Kontak Batik-Ku</h2>
+      <p class="hint">
+        Modul <code>js/form.js</code> mengimpor <code>formatPesan()</code> dari
+        <code>js/utils.js</code>. Tombol <strong>Tanya produk</strong> di panel detail
+        mengisi form ini secara otomatis.
+      </p>
+
+      <form id="form-kontak" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="nama">Nama lengkap</label>
+            <input class="form-control" type="text" id="nama" name="nama"
+                   autocomplete="name" placeholder="Minimal 3 karakter">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="kategori">Kategori pesan</label>
+            <select class="form-select" id="kategori" name="kategori">
+              <option value="">- Pilih kategori -</option>
+              <option value="umum">Umum</option>
+              <option value="Fashion &amp; Pakaian">Fashion &amp; Pakaian</option>
+              <option value="Aksesoris &amp; Pelengkap Gaya">Aksesoris &amp; Pelengkap Gaya</option>
+              <option value="kerja sama">Pesanan Khusus / Kerja sama</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="pesan">Pesan</label>
+            <textarea class="form-control" id="pesan" name="pesan" rows="4"
+                      placeholder="Minimal 10 karakter"></textarea>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="setuju" name="setuju">
+              <label class="form-check-label" for="setuju">
+                Saya menyetujui data ini digunakan untuk keperluan demonstrasi praktikum.
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Kirim pesan</button>
+          </div>
+        </div>
+        <p id="status-form" class="status alert d-none mt-3" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ================= BULETIN ================= -->
+    <section id="buletin" class="panel mb-4" aria-labelledby="judul-newsletter">
+      <h2 id="judul-newsletter" class="h4">Buletin Batik-Ku</h2>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="langganan">
+        <label class="form-check-label" for="langganan">
+          Saya ingin menerima katalog &amp; buletin bulanan Batik-Ku
+        </label>
+      </div>
+      <p id="status-newsletter" class="status alert d-none mt-3" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ================= PERBANDINGAN ================= -->
+    <section id="perbandingan" class="panel mb-4" aria-labelledby="judul-perbandingan">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+        <h2 id="judul-perbandingan" class="h4 mb-0">DOM Modern vs jQuery Legacy</h2>
+        <a href="jquery-legacy.html" class="btn btn-sm btn-outline-dark">Buka demo jQuery</a>
+      </div>
+      <p class="hint">Enam operasi yang sama, dua gaya penulisan.</p>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-3">
+          <thead class="table-dark">
+            <tr><th scope="col">Tugas</th><th scope="col">jQuery legacy</th><th scope="col">DOM modern</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Inisialisasi</td><td><code>$(function () { ... })</code></td><td><code>document.addEventListener("DOMContentLoaded", ...)</code></td></tr>
+            <tr><td>Pilih banyak elemen</td><td><code>$(".card")</code></td><td><code>document.querySelectorAll(".card")</code></td></tr>
+            <tr><td>Tambah kelas</td><td><code>$el.addClass("aktif")</code></td><td><code>el.classList.add("aktif")</code></td></tr>
+            <tr><td>Hapus semua anak</td><td><code>$el.empty()</code></td><td><code>el.replaceChildren()</code></td></tr>
+            <tr><td>Ambil JSON</td><td><code>$.getJSON(url, callback)</code></td><td><code>await (await fetch(url)).json()</code></td></tr>
+            <tr><td>Tulis teks</td><td><code>$el.text(teks)</code></td><td><code>el.textContent = teks</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-secondary mb-0">
+        jQuery hanya dipakai untuk membaca dan memelihara proyek lama, bukan pola default proyek baru.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mb-0">&copy; 2026 Batik-Ku Kota Pekalongan &middot; Pemrograman Web I (INF2511) &middot; Sub-CPMK10.1.1</p>
+    </div>
+  </footer>
+
+  <!-- Offcanvas detail produk (komponen Bootstrap yang butuh JS) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="detail-produk" aria-labelledby="detail-produk-label">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="detail-produk-label">Detail Produk</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body">
+      <img id="detail-gambar" class="img-fluid rounded border mb-3" alt="" width="480" height="300">
+      <p id="detail-kategori" class="mb-2"><span class="badge text-bg-secondary"></span></p>
+      <h3 id="detail-nama" class="h4"></h3>
+      <p id="detail-harga" class="fs-5 fw-bold kartu__harga"></p>
+      <p id="detail-id" class="small text-secondary"></p>
+      <p class="text-secondary">
+        Produk buatan tangan seniman Batik-Ku Kota Pekalongan. Hubungi kami untuk
+        ketersediaan stok, ukuran, dan pesanan khusus.
+      </p>
+      <button type="button" id="detail-tanya" class="btn btn-primary w-100">
+        Tanya produk ini
+      </button>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/form.js"></script>
+  <script type="module" src="js/newsletter.js"></script>
+</body>
+</html>

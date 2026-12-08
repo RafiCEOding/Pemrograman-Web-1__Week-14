@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "nama": "Kemeja & Blus Modern",
+    "kategori": "Fashion & Pakaian",
+    "harga": 185000,
+    "gambar": "img/kemeja-blus.svg"
+  },
+  {
+    "id": 2,
+    "nama": "Outerwear & Kardigan Batik",
+    "kategori": "Fashion & Pakaian",
+    "harga": 225000,
+    "gambar": "img/outerwear-kardigan.svg"
+  },
+  {
+    "id": 3,
+    "nama": "Set Vest & Rok",
+    "kategori": "Fashion & Pakaian",
+    "harga": 265000,
+    "gambar": "img/vest-rok.svg"
+  },
+  {
+    "id": 4,
+    "nama": "Tas Batik",
+    "kategori": "Aksesoris & Pelengkap Gaya",
+    "harga": 145000,
+    "gambar": "img/tas-batik.svg"
+  },
+  {
+    "id": 5,
+    "nama": "Pouch & Dompet",
+    "kategori": "Aksesoris & Pelengkap Gaya",
+    "harga": 65000,
+    "gambar": "img/pouch-dompet.svg"
+  },
+  {
+    "id": 6,
+    "nama": "Selendang & Pashmina Batik",
+    "kategori": "Aksesoris & Pelengkap Gaya",
+    "harga": 110000,
+    "gambar": "img/selendang-pashmina.svg"
+  }
+]

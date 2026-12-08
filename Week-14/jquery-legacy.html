@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batik-Ku - Demo jQuery Legacy (Minggu 14)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden-focusable" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <p class="brand mb-0">Batik-Ku</p>
+          <p class="tagline mb-0">Demo jQuery Legacy &middot; Pembanding DOM Modern</p>
+        </div>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-list mb-0">
+            <li><a href="index.html">Kembali ke DOM Modern</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container py-4">
+    <div class="alert alert-warning" role="note">
+      <strong>Konteks legacy.</strong> Halaman ini hanya untuk membaca dan memelihara proyek lama.
+      Untuk proyek baru gunakan DOM modern + modul ES6 pada
+      <a href="index.html">index.html</a>.
+    </div>
+
+    <section class="panel" aria-labelledby="judul-legacy">
+      <h1 id="judul-legacy" class="h3">Galeri jQuery Legacy</h1>
+      <p class="hint">
+        Memakai <code>$.getJSON()</code>, <code>.on()</code>, <code>.empty()</code>,
+        <code>.addClass()</code>, dan <code>.text()</code> dari
+        <code>js/jquery-legacy.js</code>. Versi jQuery dicetak ke Console.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 my-3" role="group" aria-label="Aksi galeri legacy">
+        <button type="button" id="btn-muat" class="btn btn-primary">Muat ulang</button>
+        <button type="button" id="btn-kosong" class="btn btn-outline-secondary">Uji data kosong</button>
+        <button type="button" id="btn-error" class="btn btn-outline-danger">Uji error 404</button>
+      </div>
+
+      <p id="status-galeri" class="status alert alert-info" role="status" aria-live="polite"
+         aria-busy="false" data-state="loading">Menunggu data...</p>
+
+      <p id="nama-terpilih" class="text-secondary mb-3">
+        Klik tombol <strong>Lihat detail</strong> untuk melihat nama produk di sini.
+      </p>
+
+      <div id="daftar-statik" class="daftar-statik">
+        <p class="small text-secondary mb-2">Daftar statik produk (tetap terbaca tanpa JavaScript):</p>
+        <ul class="list-group list-group-flush mb-0">
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Kemeja &amp; Blus Modern <span class="badge text-bg-secondary">Fashion &amp; Pakaian</span></span>
+            <strong class="text-nowrap">Rp185.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Outerwear &amp; Kardigan Batik <span class="badge text-bg-secondary">Fashion &amp; Pakaian</span></span>
+            <strong class="text-nowrap">Rp225.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Set Vest &amp; Rok <span class="badge text-bg-secondary">Fashion &amp; Pakaian</span></span>
+            <strong class="text-nowrap">Rp265.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Tas Batik <span class="badge text-bg-secondary">Aksesoris &amp; Pelengkap Gaya</span></span>
+            <strong class="text-nowrap">Rp145.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Pouch &amp; Dompet <span class="badge text-bg-secondary">Aksesoris &amp; Pelengkap Gaya</span></span>
+            <strong class="text-nowrap">Rp65.000</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>Selendang &amp; Pashmina Batik <span class="badge text-bg-secondary">Aksesoris &amp; Pelengkap Gaya</span></span>
+            <strong class="text-nowrap">Rp110.000</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div id="grid-produk" class="row g-3 mt-1"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mb-0">&copy; 2026 Batik-Ku &middot; Demo jQuery legacy untuk pemeliharaan proyek lama.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/jquery-3.7.1.min.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/jquery-legacy.js"></script>
+</body>
+</html>

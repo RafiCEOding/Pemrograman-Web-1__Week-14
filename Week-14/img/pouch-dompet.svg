@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#eef2f8"/>
+  <rect x="92" y="64" width="136" height="84" rx="14" fill="#21295c"/>
+  <path d="M92 78 l68 34 l68 -34" fill="none" stroke="#f2a541" stroke-width="4"/>
+  <circle cx="160" cy="112" r="7" fill="#f2a541"/>
+  <circle cx="122" cy="126" r="10" fill="none" stroke="#cadcfc" stroke-width="2.5"/>
+  <circle cx="198" cy="126" r="10" fill="none" stroke="#cadcfc" stroke-width="2.5"/>
+  <text x="160" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#21295c">Pouch &amp; Dompet</text>
+</svg>
